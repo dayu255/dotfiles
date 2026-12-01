@@ -1,6 +1,12 @@
 {
   ...
 }:
+let
+  wallpaper = builtins.path {
+    path = ../../../../assets + "/Päikesetõus_Paukjärve_vaatetornist.jpg";
+    name = "wallpaper.jpg";
+  };
+in
 {
   services.hyprpaper = {
     enable = true;
@@ -8,16 +14,12 @@
     settings = {
       splash = false;
       preload = [
-        "~/.config/hrprpaper/wallpaper.png"
-        "~/.config/hyprpaper/IMG_0086.JPEG"
-        "${../../../../assets/cherry_blossom_night.jpeg}"
+        wallpaper
       ];
       wallpaper = [
         {
           monitor = "";
-          path = "~/.config/hyprpaper/IMG_0086.JPEG";
-          # path = "~/.config/hyprpaper/wallpaper.png";
-          # path = "${../../../../assets/cherry_blossom_night.jpeg}";
+          path = wallpaper;
         }
       ];
     };

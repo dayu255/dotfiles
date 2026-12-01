@@ -234,3 +234,7 @@ dotfiles
 ## ©Credits & Assets
 
 - /assets/cherry_blossom_night.jpeg: [Cherry blossoms along the moat of Hirosaki Castle at night 20260420h.jpg](https://commons.wikimedia.org/wiki/File:Cherry_blossoms_along_the_moat_of_Hirosaki_Castle_at_night_20260420h.jpg) by 掬茶, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+- /assets/Helkivad_ööpilved_Kuresoo_kohal.jpg: [Helkivad ööpilved Kuresoo kohal.jpg](https://commons.wikimedia.org/wiki/File:Helkivad_%C3%B6%C3%B6pilved_Kuresoo_kohal.jpg) by Martin Koitmäe, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
+
+- /assets/Päikesetõus_Paukjärve_vaatetornist.jpg: [Päikesetõus Paukjärve vaatetornist.jpg](https://commons.wikimedia.org/wiki/File:P%C3%A4ikeset%C3%B5us_Paukj%C3%A4rve_vaatetornist.jpg) by Tõnis Tuuder, licensed by [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en).

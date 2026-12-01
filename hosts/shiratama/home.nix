@@ -77,6 +77,9 @@ in
     podman
     podman-compose
 
+    # VPN
+    wireguard-tools
+
     # Local LLM
     # lmstudio
 
