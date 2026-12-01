@@ -67,6 +67,7 @@ in
 
     # BenchMark
     oha
+    speedtest-go
 
     # API Client
     bruno
