@@ -38,6 +38,7 @@ in
     chromium
     # ZenBrowser!!!
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
+    inputs.helium.packages.${system}.default
 
     # Editer
     vscode

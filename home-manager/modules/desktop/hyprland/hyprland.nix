@@ -12,7 +12,7 @@ let
     close = lua "hl.dsp.window.close()";
     exit = lua "hl.dsp.exit()";
     float = lua ''hl.dsp.window.float({ action = "toggle" })'';
-    fullscreen = lua "hl.dsp.window.fullscreen()";
+    fullscreen = lua ''hl.dsp.window.fullscreen_state({ internal = 2, client = 0, action = "toggle" })'';
     pseudo = lua "hl.dsp.window.pseudo()";
     layout = msg: lua ''hl.dsp.layout("${msg}")'';
     focus = dir: lua ''hl.dsp.focus({ direction = "${dir}" })'';
@@ -157,11 +157,6 @@ in
       ];
 
       config = {
-        debug = {
-          # 次回のフリーズ時に入力処理・描画処理の直前のログを残す。
-          disable_logs = false;
-        };
-
         general = {
           gaps_in = 4;
           gaps_out = 6;
@@ -219,8 +214,16 @@ in
           };
         };
 
+        render = {
+          cm_auto_hdr = 0;
+        };
+
         xwayland = {
           force_zero_scaling = true;
+        };
+
+        debug = {
+          disable_logs = false;
         };
       };
 
