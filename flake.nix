@@ -2,7 +2,7 @@
   inputs = {
     # Stable nixpkgs
     nixpkgs-stable = {
-      url = "github:NixOS/nixpkgs/nixos-26.05";
+      url = "github:NixOS/nixpkgs/nixos-26.11";
     };
 
     # Unstable nixpkgs
@@ -30,7 +30,7 @@
 
     # Zen-Browser
     zen-browser = {
-      url = "github:youwen5/zen-browser-flake/4bbcd79d8104040a2e510f81199210070900ebcd";
+      url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
