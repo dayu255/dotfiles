@@ -31,6 +31,10 @@
       la = "eza -a";
       lla = "eza -la";
       lt = "eza -al -T -L 3";
+
+      dc = "docker";
+
+      ff = "fastfetch";
     };
 
     initContent = ''

@@ -49,6 +49,11 @@
       url = "github:ilysenko/codex-desktop-linux";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
   };
 
   outputs =
@@ -61,6 +66,7 @@
       walker,
       zen-browser,
       codex-desktop-linux,
+      bootvine,
       ...
     }@inputs:
     let
@@ -95,6 +101,7 @@
             ./nixos/default.nix
             ./hosts/shiratama/configuration.nix
             ./hosts/shiratama/hardware-configuration.nix
+            bootvine.nixosModules.default
           ];
         };
       };

@@ -17,59 +17,9 @@
     ../../nixos/modules/plasma/plasma.nix
     # Nvidia
     ../../nixos/modules/nvidia/nvidia.nix
-    # Docker
-    ../../nixos/modules/docker/docker.nix
   ];
-
-  # 起動ごとに変わるcard番号ではなく、PCIアドレスでGPUを識別する。
-  services.udev.extraRules = ''
-    SUBSYSTEM=="drm", KERNEL=="card[0-9]*", KERNELS=="0000:00:02.0", SYMLINK+="dri/intel-igpu"
-    SUBSYSTEM=="drm", KERNEL=="card[0-9]*", KERNELS=="0000:02:00.0", SYMLINK+="dri/nvidia-dgpu"
-  '';
-
-  # Use latest linux kernel.
-  #boot.kernelPackages = pkgs.linuxPackages_latest;
-
   # Use stable linux kernel.
   boot.kernelPackages = pkgs.linuxPackages;
-  boot.extraModulePackages = with pkgs; [
-    # 仮想ビデオデバイス
-    linuxPackages.v4l2loopback
-  ];
-  boot.kernelModules = [ "v4l2loopback" ];
-  boot.extraModprobeConfig = ''
-    options v4l2loopback devices=1 video_nr=1 card_label="OBS Virtual Camera" exclusive_caps=1
-  '';
-
-  # Use linux 7.1
-  # boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_1;
-
-  # Pinning kernel
-  #boot.kernelPackages = pkgs.linuxPackagesFor (
-  #  pkgs.linux_7_1.override {
-  #    argsOverride = rec {
-  #      version = "7.1";
-  #      modDirVersion = "7.1";
-
-  #      src = pkgs.fetchurl {
-  #        url = "mirror://kernel/linux/kernel/v7.x/linux-${version}.tar.xz";
-  #        sha256 = "sha256-aR9EeX++eQ3IoyFgTJJwh1Jq0nttZJkl1g+O7QolZKA=";
-  #      };
-  #    };
-  #  }
-  #);
-
-  # Pinning a kernel version
-  #boot.kernelPackages = pkgs.linuxPackagesFor (pkgs.linuxKernel.kernels.linux_4_19.override {
-  #  argsOverride = rec {
-  #    src = pkgs.fetchurl {
-  #          url = "mirror://kernel/linux/kernel/v${lib.versions.major version}.x/linux-${version}.tar.xz";
-  #          sha256 = "0ibayrvrnw2lw7si78vdqnr20mm1d3z0g6a0ykndvgn5vdax5x9a";
-  #    };
-  #    version = "4.19.60";
-  #    modDirVersion = "4.19.60";
-  #  };
-  #});
 
   # Bootloader.
   boot.loader = {
@@ -136,6 +86,21 @@
   services.logind.settings.Login = {
     HandleLidSwitch = "suspend";
   };
+
+  # 起動ごとに変わるcard番号ではなく、PCIアドレスでGPUを識別する。
+  services.udev.extraRules = ''
+    SUBSYSTEM=="drm", KERNEL=="card[0-9]*", KERNELS=="0000:00:02.0", SYMLINK+="dri/intel-igpu"
+    SUBSYSTEM=="drm", KERNEL=="card[0-9]*", KERNELS=="0000:02:00.0", SYMLINK+="dri/nvidia-dgpu"
+  '';
+
+  boot.extraModulePackages = with pkgs; [
+    # 仮想ビデオデバイス
+    linuxPackages.v4l2loopback
+  ];
+  boot.kernelModules = [ "v4l2loopback" ];
+  boot.extraModprobeConfig = ''
+    options v4l2loopback devices=1 video_nr=1 card_label="OBS Virtual Camera" exclusive_caps=1
+  '';
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.${username} = {

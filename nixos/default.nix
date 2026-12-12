@@ -9,6 +9,10 @@
     ./modules/nix-ld/nix-ld.nix
     # Virtual FS
     ./modules/envfs/envfs.nix
+    # Docker
+    ./modules/docker/docker.nix
+    # bootvine
+    ./modules/bootvine/bootvine.nix
   ];
 
   users.users.${username} = {
