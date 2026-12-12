@@ -3,11 +3,14 @@
   pkgs,
   inputs,
   username,
+  system,
   ...
 }:
 let
   qrun = pkgs.callPackage ../../pkgs/qrun/qrun.nix { };
   nix-template = pkgs.callPackage ../../pkgs/nix-template/nix-template.nix { };
+  zen-browser = inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default;
+  helium = inputs.helium.packages.${system}.default;
 in
 {
   imports = [
@@ -46,9 +49,8 @@ in
   home.packages = with pkgs; [
     # Browser
     chromium
-    # ZenBrowser!!!
-    inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
-    inputs.helium.packages.${system}.default
+    zen-browser
+    helium
 
     # Editer
     vscode
@@ -106,6 +108,9 @@ in
 
     # Go LSP
     gopls
+
+    # job runner
+    just
 
     # VNC Client
     #tigervnc

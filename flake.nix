@@ -65,6 +65,8 @@
       plasma-manager,
       walker,
       zen-browser,
+      helium,
+      nix-hazkey,
       codex-desktop-linux,
       bootvine,
       ...
@@ -83,6 +85,14 @@
         inherit system;
         config.allowUnfree = true;
       };
+
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "x86_64-darwin"
+        "aarch64-darwin"
+      ];
+      forAllSystems = nixpkgs-unstable.lib.genAttrs systems;
     in
     {
       # Format Style
@@ -112,6 +122,7 @@
           # nixpkgs-unstableを渡す
           pkgs = pkgs-unstable;
           extraSpecialArgs = {
+            inherit system;
             inherit inputs;
             inherit username;
           };
@@ -124,5 +135,17 @@
           ];
         };
       };
+
+      packages = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs-unstable.legacyPackages.${system};
+        in
+        {
+          nix-template = pkgs.callPackage ./pkgs/nix-template/nix-template.nix { };
+          qrun = pkgs.callPackage ./pkgs/qrun/qrun.nix { };
+        }
+      );
     };
+
 }
