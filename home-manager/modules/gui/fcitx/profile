@@ -1,7 +1,7 @@
 [Groups/0]
-Name=Default
+Name=ja-hazkey
 Default Layout=jp
-Default IM=hazkey
+DefaultIM=hazkey
 
 [Groups/0/Items/0]
 Name=keyboard-jp
@@ -11,5 +11,15 @@ Layout=
 Name=hazkey
 Layout=
 
+[Groups/1]
+Name=meltype
+Default Layout=jp
+DefaultIM=meltype
+
+[Groups/1/Items/0]
+Name=meltype
+Layout=
+
 [GroupOrder]
-0=Default
+0=meltype
+1=ja-hazkey

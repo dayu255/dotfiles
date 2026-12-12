@@ -45,6 +45,11 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    nix-meltype = {
+      url = "github:aster-void/nix-meltype";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     codex-desktop-linux = {
       url = "github:ilysenko/codex-desktop-linux";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -132,6 +137,7 @@
             plasma-manager.homeModules.plasma-manager
             inputs.walker.homeManagerModules.default
             inputs.codex-desktop-linux.homeManagerModules.default
+            inputs.nix-meltype.homeModules.default
           ];
         };
       };

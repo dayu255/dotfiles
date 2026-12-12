@@ -57,7 +57,6 @@ let
   startupScript = pkgs.writeShellScriptBin "start" ''
     ${pkgs.hyprpolkitagent}/bin/hyprpolkitagent &
     ${pkgs.waybar}/bin/waybar &
-    fcitx5 -d -r &
     hypridle &
     nm-applet --indicator &
   '';

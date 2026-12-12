@@ -5,6 +5,7 @@
 {
   imports = [
     ../hazkey/hazkey.nix
+    ../meltype/meltype.nix
   ];
 
   i18n.inputMethod = {
