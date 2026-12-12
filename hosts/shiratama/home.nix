@@ -33,6 +33,16 @@ in
   home.stateVersion = "25.11"; # Please read the comment before changing.
   programs.home-manager.enable = true;
 
+  # iGPU優先でdGPUも使用する
+  wayland.windowManager.hyprland.settings.env = [
+    {
+      _args = [
+        "AQ_DRM_DEVICES"
+        "/dev/dri/intel-igpu:/dev/dri/nvidia-dgpu"
+      ];
+    }
+  ];
+
   home.packages = with pkgs; [
     # Browser
     chromium

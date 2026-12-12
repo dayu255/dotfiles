@@ -21,6 +21,12 @@
     ../../nixos/modules/docker/docker.nix
   ];
 
+  # 起動ごとに変わるcard番号ではなく、PCIアドレスでGPUを識別する。
+  services.udev.extraRules = ''
+    SUBSYSTEM=="drm", KERNEL=="card[0-9]*", KERNELS=="0000:00:02.0", SYMLINK+="dri/intel-igpu"
+    SUBSYSTEM=="drm", KERNEL=="card[0-9]*", KERNELS=="0000:02:00.0", SYMLINK+="dri/nvidia-dgpu"
+  '';
+
   # Use latest linux kernel.
   #boot.kernelPackages = pkgs.linuxPackages_latest;
 

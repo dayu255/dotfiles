@@ -234,13 +234,6 @@ in
             "ja_JP.UTF-8"
           ];
         }
-        # PRIME Offload: iGPU を優先
-        {
-          _args = [
-            "AQ_DRM_DEVICES"
-            "/dev/dri/card1:/dev/dri/card0"
-          ];
-        }
       ];
 
       curve = [
