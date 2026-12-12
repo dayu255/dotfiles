@@ -2,7 +2,6 @@
   config,
   pkgs,
   inputs,
-  username,
   system,
   ...
 }:
@@ -30,21 +29,9 @@ in
     #../../home-manager/modules/gui/codex-desktop/codex-desktop.nix
   ];
 
-  home.username = "${username}";
-  home.homeDirectory = "/home/${username}";
-
   home.stateVersion = "25.11"; # Please read the comment before changing.
-  programs.home-manager.enable = true;
 
-  # iGPU優先でdGPUも使用する
-  wayland.windowManager.hyprland.settings.env = [
-    {
-      _args = [
-        "AQ_DRM_DEVICES"
-        "/dev/dri/intel-igpu:/dev/dri/nvidia-dgpu"
-      ];
-    }
-  ];
+  programs.home-manager.enable = true;
 
   home.packages = with pkgs; [
     # Browser
@@ -181,6 +168,16 @@ in
       StartupWMClass = "Vesktop";
     };
   };
+
+  # iGPU優先でdGPUも使用する
+  wayland.windowManager.hyprland.settings.env = [
+    {
+      _args = [
+        "AQ_DRM_DEVICES"
+        "/dev/dri/intel-igpu:/dev/dri/nvidia-dgpu"
+      ];
+    }
+  ];
 
   fonts.fontconfig.enable = true;
 }
