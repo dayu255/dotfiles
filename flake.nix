@@ -46,7 +46,7 @@
     };
 
     nix-meltype = {
-      url = "github:aster-void/nix-meltype";
+      url = "github:dayu255/nix-meltype";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 

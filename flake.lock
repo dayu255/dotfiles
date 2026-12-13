@@ -204,16 +204,16 @@
     "meltype-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1794128124,
-        "narHash": "sha256-S4QXU03TCggUO9pmkWQkm3bW8oyRTorXmgmmKZLfX6c=",
+        "lastModified": 1796666742,
+        "narHash": "sha256-aXFdnUmvIvKJV7g0OImfqPsbMdcRcXan5z+JhzAjvVw=",
         "owner": "yksr-melt",
         "repo": "Meltype",
-        "rev": "36a7c0d9900dff1f41099be027af98bd072ea68a",
+        "rev": "f490b61f7292003e5bff2414ca075974a8b06da1",
         "type": "github"
       },
       "original": {
         "owner": "yksr-melt",
-        "ref": "v1.5.0",
+        "ref": "v1.8.0",
         "repo": "Meltype",
         "type": "github"
       }
@@ -247,15 +247,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1794207147,
-        "narHash": "sha256-wAMIScjwyNLvfenDoUEjqOuVTLwG6rj8S7YkuC4kSzU=",
-        "owner": "aster-void",
+        "lastModified": 1797172707,
+        "narHash": "sha256-KpZYxOWvChHYiJ3sRgBGyjhEWVFq1WAyLUZvEoORh/g=",
+        "owner": "dayu255",
         "repo": "nix-meltype",
-        "rev": "8066327526ec15fa9ac8c9ea265de9a044fcbe4e",
+        "rev": "cd0949d1aef9e844fe2746085473f9d4b427cb01",
         "type": "github"
       },
       "original": {
-        "owner": "aster-void",
+        "owner": "dayu255",
         "repo": "nix-meltype",
         "type": "github"
       }
