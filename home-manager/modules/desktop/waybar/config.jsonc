@@ -103,6 +103,7 @@
   "battery": {
     "interval": 30,
     "format": "{icon}  {capacity}%",
+    "format-plugged": " {icon}  {capacity}%",
     "format-icons": {
       "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
       "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
