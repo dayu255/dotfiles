@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   ...
@@ -62,6 +63,13 @@ let
   '';
 in
 {
+  home.pointerCursor = {
+    enable = true;
+    package = pkgs.whitesur-cursors;
+    name = "WhiteSur-cursors";
+    size = 24;
+  };
+
   # Dependency====================
   home.packages = with pkgs; [
     # Filer
@@ -221,6 +229,8 @@ in
           force_zero_scaling = true;
         };
 
+        cursor.enable_hyprcursor = false;
+
         debug = {
           disable_logs = false;
         };
@@ -231,6 +241,18 @@ in
           _args = [
             "LANG"
             "ja_JP.UTF-8"
+          ];
+        }
+        {
+          _args = [
+            "XCURSOR_THEME"
+            config.home.pointerCursor.name
+          ];
+        }
+        {
+          _args = [
+            "XCURSOR_SIZE"
+            (toString config.home.pointerCursor.size)
           ];
         }
       ];

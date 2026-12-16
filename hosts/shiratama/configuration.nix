@@ -14,9 +14,11 @@
     # Desktop
     ../../nixos/modules/sddm
     ../../nixos/modules/hyprland
-    ../../nixos/modules/plasma
+    # ../../nixos/modules/plasma
     # Nvidia
     ../../nixos/modules/nvidia
+    # User Icon
+    ../../nixos/modules/usericon
   ];
   # Use stable linux kernel.
   boot.kernelPackages = pkgs.linuxPackages;
