@@ -14,19 +14,19 @@ in
 {
   imports = [
     # Desktop
-    ../../home-manager/modules/desktop/hyprland/hyprland.nix
-    ../../home-manager/modules/desktop/plasma/plasma.nix
+    ../../home-manager/modules/desktop/hyprland
+    ../../home-manager/modules/desktop/plasma
 
     # GUI
-    ../../home-manager/modules/gui/zed/zed.nix
-    ../../home-manager/modules/gui/ghostty/ghostty.nix
-    ../../home-manager/modules/gui/wezterm/wezterm.nix
-    ../../home-manager/modules/gui/kitty/kitty.nix
-    ../../home-manager/modules/gui/fcitx/fcitx.nix
+    ../../home-manager/modules/gui/zed
+    ../../home-manager/modules/gui/ghostty
+    ../../home-manager/modules/gui/wezterm
+    ../../home-manager/modules/gui/kitty
+    ../../home-manager/modules/gui/fcitx
 
     # Codex
-    ../../home-manager/modules/cli/codex/codex.nix
-    #../../home-manager/modules/gui/codex-desktop/codex-desktop.nix
+    ../../home-manager/modules/cli/codex
+    #../../home-manager/modules/gui/codex-desktop
   ];
 
   home.stateVersion = "25.11"; # Please read the comment before changing.

@@ -107,7 +107,7 @@
             inherit inputs username;
           };
           modules = [
-            ./nixos/default.nix
+            ./nixos
             ./hosts/${hostName}/configuration.nix
             ./hosts/${hostName}/hardware-configuration.nix
             bootvine.nixosModules.default
@@ -128,7 +128,7 @@
               inherit system inputs username;
             };
             modules = [
-              ./home-manager/default.nix
+              ./home-manager
               ./hosts/${hostName}/home.nix
               plasma-manager.homeModules.plasma-manager
               inputs.walker.homeManagerModules.default

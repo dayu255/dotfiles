@@ -6,15 +6,15 @@
 {
   imports = [
     # Dynamic Link
-    ./modules/nix-ld/nix-ld.nix
+    ./modules/nix-ld
     # Virtual FS
-    ./modules/envfs/envfs.nix
+    ./modules/envfs
     # Docker
-    ./modules/docker/docker.nix
+    ./modules/docker
     # Console color
-    ./modules/console/console.nix
+    ./modules/console
     # bootvine
-    ./modules/bootvine/bootvine.nix
+    ./modules/bootvine
   ];
 
   users.users.${username} = {

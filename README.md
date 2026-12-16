@@ -75,7 +75,7 @@ My NixOS & home-manager configurations
          inherit username;
        };
        modules = [
-         ./nixos/default.nix
+         ./nixos
          ./hosts/HOSTNAME/hardware-configuration.nix
 
          # If you want to customize NixOS configuration
@@ -98,7 +98,7 @@ My NixOS & home-manager configurations
          inherit username;
        };
        modules = [
-         ./home-manager/default.nix
+         ./home-manager
 
          # If you want to custumize home-manager configuration
          #./hosts/HOSTNAME/home.nix
@@ -153,28 +153,28 @@ dotfiles
 │   └── modules # Reusable modules
 │       ├── cli # CLI Tools
 │       │   ├── git
-│       │   │   └── git.nix
+│       │   │   └── default.nix
 │       │   ├── starship
-│       │   │   ├── starship.nix
+│       │   │   ├── default.nix
 │       │   │   └── starship.toml
 │       │   ├── vim
-│       │   │   ├── vim.nix
+│       │   │   ├── default.nix
 │       │   │   └── vimrc
 │       │   ├── zsh
-│       │   │     └── zsh.nix
+│       │   │     └── default.nix
 │       │   └── etc.
 │       ├── desktop # Desktop environment
 │       │   ├── hypridle
-│       │   │   └── hypridle.nix
+│       │   │   └── default.nix
 │       │   ├── hyprland
-│       │   │   └── hyprland.nix
+│       │   │   └── default.nix
 │       │   ├── hyprpaper
-│       │   │   └── hyprpaper.nix
+│       │   │   └── default.nix
 │       │   ├── plasma
-│       │   │   └── plasma.nix
+│       │   │   └── default.nix
 │       │   ├── walker
 │       │   │   ├── config.toml
-│       │   │   └── walker.nix
+│       │   │   └── default.nix
 │       │   ├── waybar
 │       │   │   ├── config.jsonc
 │       │   │   ├── reload.sh
@@ -183,44 +183,46 @@ dotfiles
 │       │   │   │   ├── ip-info.sh
 │       │   │   │   └── tailscale.sh
 │       │   │   ├── style.css
-│       │   │   └── waybar.nix
+│       │   │   └── default.nix
 │       │   └── wlogout
-│       │       └── wlogout.nix
+│       │       └── default.nix
 │       └── gui # GUI applications
 │           ├── fcitx
-│           │   ├── fcitx.nix
+│           │   ├── default.nix
 │           │   └── profile
 │           ├── kitty
-│           │   └── kitty.nix
+│           │   └── default.nix
 │           ├── ghostty
 │           │   ├── config
-│           │   └── ghostty.nix
+│           │   └── default.nix
 │           ├── wezterm
 │           │   ├── wezterm.lua
-│           │   └── wezterm.nix
+│           │   └── default.nix
 │           └── zed
-│               └── zed.nix
+│               └── default.nix
 ├── nixos
 │   ├── default.nix # Common NixOS configuration
 │   └── modules # Reusable modules
+│       ├── bootvine
+│       │   └── default.nix
+│       ├── console
+│       │   └── default.nix
 │       ├── envfs
-│       │   └── envfs.nix
+│       │   └── default.nix
 │       ├── font
-│       │   └── font.nix
+│       │   └── default.nix
 │       ├── hyprland
-│       │   └── hyprland.nix
-│       ├── input
-│       │   └── input.nix
+│       │   └── default.nix
 │       ├── nix-ld
-│       │   └── nix-ld.nix
+│       │   └── default.nix
 │       ├── nvidia
-│       │   └── nvidia.nix
+│       │   └── default.nix
 │       ├── plasma
-│       │   └── plasma.nix
+│       │   └── default.nix
 │       ├── sddm
-│       │   └── sddm.nix
+│       │   └── default.nix
 │       └── tailscale
-│           └── tailscale.nix
+│           └── default.nix
 └── pkgs # Home-made tools
   ├── nix-template
   │   ├── flake-template.nix

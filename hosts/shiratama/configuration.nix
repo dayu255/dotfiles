@@ -8,15 +8,15 @@
 
   imports = [
     # Font
-    ../../nixos/modules/font/font.nix
+    ../../nixos/modules/font
     # Bluetooth
-    ../../nixos/modules/bluetooth/bluetooth.nix
+    ../../nixos/modules/bluetooth
     # Desktop
-    ../../nixos/modules/sddm/sddm.nix
-    ../../nixos/modules/hyprland/hyprland.nix
-    ../../nixos/modules/plasma/plasma.nix
+    ../../nixos/modules/sddm
+    ../../nixos/modules/hyprland
+    ../../nixos/modules/plasma
     # Nvidia
-    ../../nixos/modules/nvidia/nvidia.nix
+    ../../nixos/modules/nvidia
   ];
   # Use stable linux kernel.
   boot.kernelPackages = pkgs.linuxPackages;

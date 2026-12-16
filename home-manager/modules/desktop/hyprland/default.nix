@@ -120,12 +120,12 @@ in
   };
 
   imports = [
-    ../waybar/waybar.nix
-    ../wlogout/wlogout.nix
-    ../hyprpaper/hyprpaper.nix
-    ../hypridle/hypridle.nix
-    ../walker/walker.nix
-    ../mako/mako.nix
+    ../waybar
+    ../wlogout
+    ../hyprpaper
+    ../hypridle
+    ../walker
+    ../mako
   ];
   # ==============================
 

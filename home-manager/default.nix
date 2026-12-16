@@ -7,16 +7,16 @@
 {
   imports = [
     # CLI
-    ./modules/cli/zsh/zsh.nix
-    ./modules/cli/starship/starship.nix
-    ./modules/cli/vim/vim.nix
-    ./modules/cli/nvim/nvim.nix
-    ./modules/cli/ssh/ssh.nix
-    ./modules/cli/git/git.nix
-    ./modules/cli/bat/bat.nix
-    ./modules/cli/yazi/yazi.nix
-    ./modules/cli/direnv/direnv.nix
-    ./modules/cli/fastfetch/fastfetch.nix
+    ./modules/cli/zsh
+    ./modules/cli/starship
+    ./modules/cli/vim
+    ./modules/cli/nvim
+    ./modules/cli/ssh
+    ./modules/cli/git
+    ./modules/cli/bat
+    ./modules/cli/yazi
+    ./modules/cli/direnv
+    ./modules/cli/fastfetch
   ];
 
   home.username = "${username}";
