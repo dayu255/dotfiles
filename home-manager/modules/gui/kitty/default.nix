@@ -17,7 +17,7 @@
     themeFile = "kanagawa";
 
     settings = {
-      background_opacity = 0.70;
+      background_opacity = 0.75;
       background_blur = 0;
       hide_window_decorations = "yes";
       window_padding_width = "6 4";

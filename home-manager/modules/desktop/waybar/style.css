@@ -1,5 +1,5 @@
-@define-color bg_primary rgba(0, 0, 0, 0.55);
-@define-color bg_hover   rgba(0, 0, 0, 0.5);
+@define-color bg_primary rgba(0, 0, 0, 0.6);
+@define-color bg_hover   rgba(0, 0, 0, 0.6);
 @define-color fg_base    #dcd7ba;
 @define-color fg_active  #7aa89f;
 @define-color red      #e46876;
