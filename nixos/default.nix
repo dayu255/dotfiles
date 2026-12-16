@@ -11,6 +11,8 @@
     ./modules/envfs/envfs.nix
     # Docker
     ./modules/docker/docker.nix
+    # Console color
+    ./modules/console/console.nix
     # bootvine
     ./modules/bootvine/bootvine.nix
   ];

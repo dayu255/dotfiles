@@ -77,19 +77,14 @@
       ...
     }@inputs:
     let
+      inherit (nixpkgs-unstable) lib;
+
       # === const variables ===
-      system = "x86_64-linux";
       username = "dayu";
-      # =======================
-
-      # pkgs for formatter
-      pkgs = nixpkgs-stable.legacyPackages.${system};
-
-      # nixpkgs-unstableをallowUnfreeにしたインスタンス
-      pkgs-unstable = import nixpkgs-unstable {
-        inherit system;
-        config.allowUnfree = true;
+      hostSystems = {
+        shiratama = "x86_64-linux";
       };
+      # =======================
 
       systems = [
         "x86_64-linux"
@@ -97,50 +92,52 @@
         "x86_64-darwin"
         "aarch64-darwin"
       ];
-      forAllSystems = nixpkgs-unstable.lib.genAttrs systems;
+      forAllSystems = lib.genAttrs systems;
     in
     {
       # Format Style
-      formatter.${system} = pkgs.nixfmt;
+      formatter = forAllSystems (system: nixpkgs-stable.legacyPackages.${system}.nixfmt);
 
       # Nixos
-      nixosConfigurations = {
-        # nixpkgs-stableを渡す
-        shiratama = nixpkgs-stable.lib.nixosSystem {
+      nixosConfigurations = lib.mapAttrs (
+        hostName: system:
+        nixpkgs-stable.lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit inputs;
-            inherit username;
+            inherit inputs username;
           };
           modules = [
             ./nixos/default.nix
-            ./hosts/shiratama/configuration.nix
-            ./hosts/shiratama/hardware-configuration.nix
+            ./hosts/${hostName}/configuration.nix
+            ./hosts/${hostName}/hardware-configuration.nix
             bootvine.nixosModules.default
           ];
-        };
-      };
+        }
+      ) hostSystems;
 
       # Home-Manager
-      homeConfigurations = {
-        "${username}@shiratama" = home-manager.lib.homeManagerConfiguration {
-          # nixpkgs-unstableを渡す
-          pkgs = pkgs-unstable;
-          extraSpecialArgs = {
-            inherit system;
-            inherit inputs;
-            inherit username;
-          };
-          modules = [
-            ./home-manager/default.nix
-            ./hosts/shiratama/home.nix
-            plasma-manager.homeModules.plasma-manager
-            inputs.walker.homeManagerModules.default
-            inputs.codex-desktop-linux.homeManagerModules.default
-            inputs.nix-meltype.homeModules.default
-          ];
-        };
-      };
+      homeConfigurations = lib.mapAttrs' (
+        hostName: system:
+        lib.nameValuePair "${username}@${hostName}" (
+          home-manager.lib.homeManagerConfiguration {
+            pkgs = import nixpkgs-unstable {
+              inherit system;
+              config.allowUnfree = true;
+            };
+            extraSpecialArgs = {
+              inherit system inputs username;
+            };
+            modules = [
+              ./home-manager/default.nix
+              ./hosts/${hostName}/home.nix
+              plasma-manager.homeModules.plasma-manager
+              inputs.walker.homeManagerModules.default
+              inputs.codex-desktop-linux.homeManagerModules.default
+              inputs.nix-meltype.homeModules.default
+            ];
+          }
+        )
+      ) hostSystems;
 
       packages = forAllSystems (
         system:
