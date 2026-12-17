@@ -105,9 +105,6 @@ in
     # Monitor Mirror
     wl-mirror
 
-    # Locker
-    hyprlock
-
     # Color Picker
     hyprpicker
 
@@ -132,6 +129,7 @@ in
     ../wlogout
     ../hyprpaper
     ../hypridle
+    ../hyprlock
     ../walker
     ../mako
   ];
