@@ -1,0 +1,46 @@
+name: Validate Nix flake and configs
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  evaluate:
+    name: NixOS and Home Manager evaluation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@8aa03977d8d733052d78f4e008a241fd1dbf36b3 # v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # flake check evaluates every nixosConfigurations entry, but does not
+      # recognize the standalone homeConfigurations output.
+      - name: Validate flake outputs and NixOS configurations
+        run: nix flake check --no-update-lock-file --no-build --system x86_64-linux --show-trace
+
+      - name: Validate all Home Manager configurations
+        run: |
+          nix eval --no-update-lock-file --json --show-trace .#homeConfigurations \
+            --apply 'builtins.mapAttrs (_: home: home.activationPackage.drvPath)'

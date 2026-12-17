@@ -56,13 +56,18 @@ let
   ) (lib.range 1 10);
 
   startupScript = pkgs.writeShellScriptBin "start" ''
-    ${pkgs.hyprpolkitagent}/bin/hyprpolkitagent &
+    ${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent &
     ${pkgs.waybar}/bin/waybar &
-    hypridle &
     nm-applet --indicator &
   '';
 in
 {
+  services.udiskie = {
+    enable = true;
+    automount = true;
+    settings.program_options.file_manager = "${pkgs.kdePackages.dolphin}/bin/dolphin";
+  };
+
   home.pointerCursor = {
     enable = true;
     package = pkgs.whitesur-cursors;
@@ -418,7 +423,6 @@ in
         (bind "SUPER + K" (dsp.exec "kitty"))
         (bind "SUPER + Z" (dsp.exec "zeditor"))
         (bind "SUPER + E" (dsp.exec "dolphin"))
-        (bind "SUPER + V" (dsp.exec "vesktop"))
         (bind "SUPER + SPACE" (dsp.exec "walker"))
         (bind "SUPER + CTRL + V" (dsp.exec "walker -m clipboard"))
         (bind "SUPER + M" (dsp.exec "kitty nvim ~/Cortex/00_NOTES/temp.md"))

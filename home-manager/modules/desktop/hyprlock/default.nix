@@ -9,6 +9,8 @@ in
     enable = true;
 
     settings = {
+      "$text" = "rgb(202, 211, 245)";
+
       general = {
         hide_cursor = true;
         ignore_empty_input = true;
@@ -16,14 +18,11 @@ in
 
       animations = {
         enabled = true;
-        fade_in = {
-          duration = 300;
-          bezier = "myBezier";
-        };
-        fade_out = {
-          duration = 300;
-          bezier = "myBezier";
-        };
+        bezier = [ "myBezier, 0.05, 0.9, 0.1, 1.05" ];
+        animation = [
+          "fadeIn, 1, 3, myBezier"
+          "fadeOut, 1, 3, myBezier"
+        ];
       };
 
       background = [

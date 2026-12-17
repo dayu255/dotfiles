@@ -20,6 +20,12 @@ in
 
   programs.dconf.enable = true;
 
+  # USB Storage
+  services.udisks2.enable = true;
+
+  # PAM for hyprlock
+  security.pam.services.hyprlock = { };
+
   xdg.portal = {
     enable = true;
     extraPortals = [

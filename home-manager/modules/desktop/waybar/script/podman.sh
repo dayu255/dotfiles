@@ -6,7 +6,7 @@ if ! command -v podman &>/dev/null; then
   exit 0
 fi
 
-if ! docker info &>/dev/null; then
+if ! podman info &>/dev/null; then
   echo '{"text": " !", "tooltip": "podman daemon not running", "class": "podman-error"}'
   exit 0
 fi

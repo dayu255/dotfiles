@@ -131,6 +131,25 @@ My NixOS & home-manager configurations
    nh home switch .
    ```
 
+## CI
+
+GitHub Actions runs on pull requests, pushes to `main`, and manual dispatches.
+The workflow checks Nix formatting, evaluates every NixOS and standalone Home
+Manager configuration, and builds the custom `qrun` and `nix-template` packages
+(including the ShellCheck checks provided by `writeShellApplication`). Full system
+and Home Manager closures are not built. CI uses `flake.lock` without updating it.
+
+Run the same checks locally on `x86_64-linux`:
+
+```bash
+formatter="$(nix build --no-update-lock-file --no-link --print-out-paths .#formatter.x86_64-linux)"
+git ls-files -z -- '*.nix' | xargs -0 -r "$formatter/bin/nixfmt" --check
+nix flake check --no-update-lock-file --no-build --system x86_64-linux --show-trace
+nix eval --no-update-lock-file --json --show-trace .#homeConfigurations \
+  --apply 'builtins.mapAttrs (_: home: home.activationPackage.drvPath)'
+nix build --no-update-lock-file --no-link --print-build-logs .#qrun .#nix-template
+```
+
 ## 📁Directory Structure
 
 ```text
