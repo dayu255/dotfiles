@@ -19,14 +19,14 @@ in
 
     # GUI
     ../../home-manager/modules/gui/zed
-    ../../home-manager/modules/gui/ghostty
-    ../../home-manager/modules/gui/wezterm
     ../../home-manager/modules/gui/kitty
     ../../home-manager/modules/gui/fcitx
+    # ../../home-manager/modules/gui/ghostty
+    # ../../home-manager/modules/gui/wezterm
 
     # Codex
     ../../home-manager/modules/cli/codex
-    #../../home-manager/modules/gui/codex-desktop
+    # ../../home-manager/modules/gui/codex-desktop
   ];
 
   home.stateVersion = "25.11"; # Please read the comment before changing.
@@ -35,8 +35,8 @@ in
 
   home.packages = with pkgs; [
     # Browser
-    chromium
     zen-browser
+    chromium
     helium
 
     # Editer
