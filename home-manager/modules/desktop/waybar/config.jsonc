@@ -63,7 +63,8 @@
   "clock": {
     "timezone": "Asia/Tokyo",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-    "format": "{:%m/%d  %H:%M:%S}",
+    "format": "{:%a %m/%d  %H:%M:%S}",
+    "locale": "en_US",
     "interval": 1,
   },
 
