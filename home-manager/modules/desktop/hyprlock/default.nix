@@ -62,7 +62,9 @@ in
       input-field = [
         {
           size = "480, 80";
-          position = "0, -80";
+          position = "0, 0";
+          halign = "center";
+          valign = "center";
           monitor = "";
           dots_center = true;
           fade_on_empty = true;
@@ -73,6 +75,7 @@ in
           placeholder_text = "";
           shadow_passes = 3;
           shadow_size = 3;
+          fail_transition = 200;
         }
       ];
     };
