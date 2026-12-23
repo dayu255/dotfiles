@@ -21,7 +21,7 @@
       popover {
         background: lighter(@window_bg_color);
         border: 1px solid darker(@accent_bg_color);
-        border-radius: 18px;
+        border-radius: 6px;
         padding: 10px;
       }
 
@@ -42,8 +42,8 @@
           0 19px 38px rgba(0, 0, 0, 0.3),
           0 15px 12px rgba(0, 0, 0, 0.22);
         background-color: rgba(30, 30, 46, 0.875);
-        padding: 20px;
-        border-radius: 20px;
+        padding: 12px;
+        border-radius: 6px;
         border: 1px solid darker(@accent_bg_color);
       }
 
@@ -57,7 +57,7 @@
       }
 
       .search-container {
-        border-radius: 10px;
+        border-radius: 6px;
       }
 
       .input placeholder {
@@ -96,13 +96,13 @@
       }
 
       .item-box {
-        border-radius: 10px;
+        border-radius: 6px;
         padding: 10px;
       }
 
       .item-quick-activation {
         background: alpha(@accent_bg_color, 0.25);
-        border-radius: 5px;
+        border-radius: 6px;
         padding: 10px;
       }
 
@@ -132,7 +132,7 @@
       .preview {
         border: 1px solid alpha(@accent_bg_color, 0.25);
         /* padding: 10px; */
-        border-radius: 10px;
+        border-radius: 6px;
         color: @theme_fg_color;
       }
 
