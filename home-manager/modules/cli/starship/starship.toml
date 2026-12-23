@@ -1,6 +1,6 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-format = "$all${custom.docker}$fill$battery$cmd_duration$time$line_break$os$character"
+format = "$all $fill $cmd_duration$line_break$character"
 scan_timeout = 50
 command_timeout = 500
 add_newline = false
@@ -13,26 +13,31 @@ disabled = false
 show_always = false
 
 [fill]
-symbol = " "
+symbol = "·"
+style = "bright-black"
 
 [cmd_duration]
 min_time = 0
 show_milliseconds = true
-format = "[✨$duration <](bold yellow) "
+format = "[$duration](bold yellow) "
 
 [time]
-disabled = false
+disabled = true
 format = '[ $time ]($style) '
 time_format = '%H:%M'
-utc_time_offset = '+9' # タイムゾーン
+utc_time_offset = '+9'         # タイムゾーン
 
 [character]
 success_symbol = "[❯](bold green)"
 error_symbol = "[❯](bold red)"
 
 [os]
-disabled = false
+disabled = true
 format = "[$symbol]($style)"
+
+[netns]
+disabled = false
+symbol = "󰛳 "
 
 [battery]
 disabled = true
@@ -193,9 +198,6 @@ symbol = "󰈸 "
 
 [nats]
 symbol = " "
-
-[netns]
-symbol = "󰛳 "
 
 [nim]
 symbol = " "
