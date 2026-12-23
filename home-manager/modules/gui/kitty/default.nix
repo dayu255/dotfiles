@@ -37,7 +37,7 @@
       allow_hyperlinks = "no";
 
       # アクティブでなくて、時間がかかるコマンドが終了したら通知
-      notify_on_cmd_finish = "unfocused 7.5";
+      notify_on_cmd_finish = "unfocused 5.0";
     };
 
     keybindings = {
