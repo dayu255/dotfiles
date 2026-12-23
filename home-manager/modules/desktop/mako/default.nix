@@ -6,7 +6,7 @@
     enable = true;
     settings = {
       font = "sans-serif 11";
-      background-color = "#1f1f28b2";
+      background-color = "#1f1f28e2";
       text-color = "#dcd7ba";
       border-color = "#957fb8";
       border-size = 1;
@@ -15,7 +15,7 @@
 
       width = 360;
       height = 180;
-      margin = 12;
+      margin = 14;
       padding = "12,16";
       max-icon-size = 40;
 
