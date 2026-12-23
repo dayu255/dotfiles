@@ -13,7 +13,7 @@ disabled = false
 show_always = false
 
 [fill]
-symbol = "·"
+symbol = " "
 style = "bright-black"
 
 [cmd_duration]
